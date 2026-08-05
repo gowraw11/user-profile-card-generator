@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= profile.name %>'s Profile Card</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="profile-card" style="max-width: 600px; margin: 0 auto;">
+            <div class="profile-header">
+                <!-- Fixed: Using data attribute and CSS class instead of inline style with EJS -->
+                <div class="avatar" data-avatar-color="<%= profile.avatarColor %>">
+                    <%= profile.name.charAt(0).toUpperCase() %>
+                </div>
+                <div>
+                    <div class="profile-name"><%= profile.name %></div>
+                    <div style="color: #999; font-size: 0.9rem;">
+                        Created: <%= new Date(profile.createdAt).toLocaleDateString() %>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-bio">
+                <%= profile.bio %>
+            </div>
+            
+            <% if (profile.skills && profile.skills.length > 0) { %>
+                <div class="profile-skills">
+                    <h4>🛠️ Skills</h4>
+                    <div class="skills-list">
+                        <% profile.skills.forEach(skill => { %>
+                            <span class="skill-tag"><%= skill %></span>
+                        <% }) %>
+                    </div>
+                </div>
+            <% } %>
+            
+            <% if (profile.socialLinks && profile.socialLinks.length > 0) { %>
+                <div class="profile-social">
+                    <h4>🔗 Social Links</h4>
+                    <div class="social-links">
+                        <% profile.socialLinks.forEach(link => { %>
+                            <a href="<%= link %>" target="_blank" class="social-link">
+                                <%= link.replace(/^https?:\/\//, '').split('/')[0] %>
+                            </a>
+                        <% }) %>
+                    </div>
+                </div>
+            <% } %>
+            
+            <div style="margin-top: 24px; text-align: center;">
+                <a href="/" style="color: #667eea; text-decoration: none; font-weight: 500;">← Back to Generator</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add this script to apply the avatar color -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const avatar = document.querySelector('.avatar[data-avatar-color]');
+            if (avatar) {
+                const color = avatar.getAttribute('data-avatar-color');
+                avatar.style.backgroundColor = color;
+            }
+        });
+    </script>
+</body>
+</html>

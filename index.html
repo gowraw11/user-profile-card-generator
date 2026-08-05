@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Card Generator</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨ Profile Card Generator</h1>
+            <p>Create your personalized profile card with a unique avatar</p>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <form id="profileForm" action="/create-profile" method="POST">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required minlength="2">
+                        <small class="error-message" id="nameError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio">Bio *</label>
+                        <textarea id="bio" name="bio" placeholder="Tell us about yourself (min 10 characters)" rows="4" required minlength="10"></textarea>
+                        <small class="error-message" id="bioError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skills">Skills</label>
+                        <input type="text" id="skills" name="skills" placeholder="JavaScript, Python, React, Node.js">
+                        <small class="hint">Separate skills with commas</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="socialLinks">Social Links</label>
+                        <input type="text" id="socialLinks" name="socialLinks" placeholder="https://github.com/username, https://linkedin.com/in/username">
+                        <small class="hint">Separate links with commas</small>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Generate Profile Card</button>
+                </form>
+            </div>
+
+            <div class="preview-section" id="previewSection">
+                <div class="preview-header">
+                    <h2>Profile Preview</h2>
+                    <p>Your card will appear here</p>
+                </div>
+                <div id="profilePreview">
+                    <div class="empty-preview">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <p>Fill in the form to generate your profile card</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profiles-section">
+            <h2>📚 Recent Profiles</h2>
+            <div id="recentProfiles" class="profiles-grid">
+                <!-- Dynamically loaded profiles -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
